@@ -1,0 +1,140 @@
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f6f3fa, #ebe3f8);
+    color: #4b4453;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #a88fd8;
+    padding: 1rem 2rem;
+}
+nav .title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+nav .actions {
+    display: flex;
+    gap: 1rem;
+}
+nav .actions a {
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    background: white;
+    color: #6a4ba8;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+nav .actions a:hover {
+    background: #d3c2f7;
+    color: white;
+}
+footer {
+    background: #a88fd8;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    margin-top: auto;
+}
+h1, h2, h3 {
+    background: linear-gradient(to right, #6a4ba8, #a88fd8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(168,143,216,0.2);
+    margin-bottom: 1rem;
+}
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #a88fd8, #6a4ba8);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+}
+.btn:hover {
+    box-shadow: 0 6px 16px rgba(168, 143, 216, 0.4);
+    transform: translateY(-2px);
+}
+</style>
+<title>Task Details - WorkNest</title>
+</head>
+<body>
+<nav>
+    <div class="title">WorkNest</div>
+    <div class="actions">
+        <a th:href="@{/tasks/new}">&#8592; Back</a>
+        <a th:href="@{/admin/login}">Admin</a> 
+        <a th:href="@{/user/login}">User</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Task Created Successfully!</h2>
+    
+    <div class="card">
+        <h3 th:text="${task.title}"></h3>
+        <p><strong>Description:</strong> <span th:text="${task.description}"></span></p>
+        <p><strong>Start Date:</strong> <span th:text="${task.startDate}"></span></p>
+        <p><strong>Due Date:</strong> <span th:text="${task.dueDate}"></span></p>
+        <p>
+          <strong>Assigned To:</strong> 
+          <span th:text="${task.assignedUser.name}"></span> 
+          (<span th:text="${task.assignedUser.email}"></span>)
+        </p>
+        <p><strong>Status:</strong> <span th:text="${task.status}"></span></p>
+    </div>
+
+    <h3>Assigned Users:</h3>
+    <ul>
+      <li th:each="a : ${assignees}" 
+          th:text="${a.name} + ' (' + ${a.email} + ')'"></li>
+    </ul>
+
+   <form th:action="@{/tasks/{id}/assignees(id=${task.taskId})}" method="post">
+      <label>Add / Reassign Users:</label>
+      <select name="assigneeIds" multiple size="6">
+        <option th:each="u : ${users}" 
+                th:value="${u.userId}" 
+                th:text="${u.name} + ' (' + ${u.email} + ')'">
+        </option>
+      </select>
+      <button type="submit">Update Assignees</button>
+    </form>
+
+    <a th:href="@{/tasks/new}" class="btn">Create Another Task</a>
+</div>
+
+<footer>© 2025 WorkNest</footer>
+</body>
+</html>
